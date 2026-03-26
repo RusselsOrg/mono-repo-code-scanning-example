@@ -6,8 +6,7 @@ A deliberately vulnerable Java application included in this monorepo to demonstr
 
 | Vulnerability | Location | CWE |
 |---|---|---|
-| SQL Injection | `UserServlet.java` | CWE-89 |
-| Path Traversal | `FileServlet.java` | CWE-22 |
-| Unsafe Deserialization | `DeserializeServlet.java` | CWE-502 |
+| SQL Injection | `App.java` – `/users` endpoint | CWE-89 |
+| Path Traversal | `App.java` – `/file` endpoint | CWE-22 |
 
 > ⚠️ **Do not deploy this application in a production environment.**
