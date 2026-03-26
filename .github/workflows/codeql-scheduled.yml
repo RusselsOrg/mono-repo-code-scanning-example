@@ -1,0 +1,48 @@
+# CodeQL Monorepo — Scheduled Full Scan
+#
+# This workflow scans ALL sub-projects every night using
+# advanced-security/monorepo-code-scanning-action.
+#
+# It is also manually triggerable via workflow_dispatch so you can run a
+# full scan after a direct push to main (or any other time you want).
+#
+# Sub-projects are defined in projects.json at the repo root.
+
+name: "CodeQL monorepo - scheduled"
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Nightly at 02:00 UTC
+    - cron: "0 2 * * *"
+
+jobs:
+  whole-repo:
+    name: Enumerate all projects
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      projects: ${{ steps.whole-repo.outputs.projects }}
+    steps:
+      - name: Scan whole repo, split up by project
+        id: whole-repo
+        uses: advanced-security/monorepo-code-scanning-action/whole-repo@main
+        with:
+          projects-json: projects.json
+
+  scan:
+    name: Scan project
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    needs: whole-repo
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJson(needs.whole-repo.outputs.projects).projects }}
+    steps:
+      - name: Analyze code
+        uses: advanced-security/monorepo-code-scanning-action/scan@main

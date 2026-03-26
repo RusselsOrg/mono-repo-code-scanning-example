@@ -1,0 +1,69 @@
+# CodeQL Monorepo — PR Scanning
+#
+# This workflow uses advanced-security/monorepo-code-scanning-action to:
+#   1. Detect which sub-projects are touched by a PR (`changes`)
+#   2. Scan only those projects with CodeQL (`scan`)
+#   3. Republish previous results for untouched projects to satisfy required checks (`republish-sarif`)
+#
+# Sub-projects are defined in projects.json at the repo root.
+
+name: "CodeQL monorepo - PR"
+
+on:
+  pull_request:
+    branches: ["main"]
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - closed
+  push:
+    branches: ["main"]
+
+jobs:
+  changes:
+    name: Detect changed projects
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+      contents: read
+    outputs:
+      projects: ${{ steps.changes.outputs.projects }}
+      scan-required: ${{ steps.changes.outputs.scan-required }}
+    steps:
+      - name: Spot changes to projects
+        id: changes
+        uses: advanced-security/monorepo-code-scanning-action/changes@main
+        with:
+          projects-json: projects.json
+
+  scan:
+    name: Scan changed projects
+    if: needs.changes.outputs.scan-required == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    needs: changes
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJson(needs.changes.outputs.projects).projects }}
+    steps:
+      - name: Analyze code
+        uses: advanced-security/monorepo-code-scanning-action/scan@main
+
+  republish:
+    name: Republish unchanged project results
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    needs: changes
+    steps:
+      - name: Republish results
+        uses: advanced-security/monorepo-code-scanning-action/republish-sarif@main
+        with:
+          projects: ${{ needs.changes.outputs.projects }}

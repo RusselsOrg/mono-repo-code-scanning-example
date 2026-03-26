@@ -1,0 +1,29 @@
+{
+  "javascript": {
+    "build-mode": "none",
+    "queries": ["security-extended"],
+    "projects": {
+      "nodejs-app": {
+        "paths": ["services/nodejs-app"]
+      }
+    }
+  },
+  "python": {
+    "build-mode": "none",
+    "queries": ["security-extended"],
+    "projects": {
+      "python-app": {
+        "paths": ["services/python-app"]
+      }
+    }
+  },
+  "java": {
+    "build-mode": "none",
+    "queries": ["security-extended"],
+    "projects": {
+      "java-app": {
+        "paths": ["services/java-app"]
+      }
+    }
+  }
+}

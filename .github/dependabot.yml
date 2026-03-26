@@ -1,0 +1,36 @@
+version: 2
+updates:
+  # GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+
+  # Node.js
+  - package-ecosystem: "npm"
+    directory: "/services/nodejs-app"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "javascript"
+
+  # Python
+  - package-ecosystem: "pip"
+    directory: "/services/python-app"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "python"
+
+  # Java
+  - package-ecosystem: "maven"
+    directory: "/services/java-app"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "java"
