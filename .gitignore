@@ -1,0 +1,38 @@
+# Secrets & credentials — never commit these
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets/
+.aws/credentials
+.aws/config
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-error.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+
+# IDE / OS
+.idea/
+.vscode/
+*.DS_Store
+Thumbs.db

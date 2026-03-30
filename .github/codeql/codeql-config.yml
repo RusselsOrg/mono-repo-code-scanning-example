@@ -1,0 +1,13 @@
+queries:
+  - uses: security-extended
+
+paths:
+  - services/
+
+paths-ignore:
+  - "**/test/**"
+  - "**/tests/**"
+  - "**/node_modules/**"
+  - "**/target/**"
+  - "**/build/**"
+  - "**/__pycache__/**"
